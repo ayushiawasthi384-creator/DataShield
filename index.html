@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DataShield - AI-Based Data Leak Detection System (frontend prototype)" />
+  <title>DataShield | Data Leak Detection Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Your stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar__brand">
+        <span class="brand__icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
+        <div class="brand__text">
+          <span class="brand__name">DataShield</span>
+          <span class="brand__tagline">Data Leak Detection</span>
+        </div>
+        <button class="sidebar__close" id="sidebarClose" type="button" aria-label="Close sidebar">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav">
+        <ul class="nav-list">
+          <li><a href="#dashboard" class="nav-link active" aria-current="page">
+            <i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Dashboard</span></a></li>
+          <li><a href="#scan" class="nav-link">
+            <i class="fa-solid fa-file-shield" aria-hidden="true"></i><span>Scan Documents</span></a></li>
+          <li><a href="#history" class="nav-link">
+            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>Scan History</span></a></li>
+          <li><a href="#reports" class="nav-link">
+            <i class="fa-solid fa-chart-pie" aria-hidden="true"></i><span>Reports</span></a></li>
+          <li><a href="#settings" class="nav-link">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i><span>Settings</span></a></li>
+        </ul>
+      </nav>
+
+
+    </aside>
+
+    <!-- Overlay used on mobile when sidebar is open -->
+    <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+    <!-- ========== MAIN AREA ========== -->
+    <div class="main">
+
+      <!-- Top navigation bar -->
+      <header class="topbar">
+        <button class="icon-btn topbar__toggle" id="sidebarToggle" type="button"
+                aria-label="Open sidebar" aria-controls="sidebar" aria-expanded="false">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <div class="topbar__title">
+          <h1>Dashboard</h1>
+          <p>Welcome back! Here is an overview of your document security.</p>
+        </div>
+
+        <div class="topbar__actions">
+          <button class="icon-btn notification-btn" type="button" aria-label="Notifications (3 new)">
+            <i class="fa-regular fa-bell" aria-hidden="true"></i>
+            <span class="notification-btn__badge" aria-hidden="true">3</span>
+          </button>
+
+          <div class="profile">
+            <span class="profile__avatar" aria-hidden="true">SU</span>
+            <div class="profile__info">
+              <span class="profile__name">Student User</span>
+              <span class="profile__role">Demo Account</span>
+            </div>
+            <i class="fa-solid fa-chevron-down profile__chevron" aria-hidden="true"></i>
+          </div>
+        </div>
+      </header>
+
+      <main class="content" id="main-content">
+
+        <!-- ========== OVERVIEW STATISTICS ========== -->
+        <section id="dashboard" class="section" aria-labelledby="overview-heading">
+          <div class="section__header">
+            <h2 id="overview-heading">Overview</h2>
+            <span class="badge badge--demo">Demo Data</span>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-card__icon stat-card__icon--blue" aria-hidden="true">
+                <i class="fa-solid fa-folder-open"></i>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__label">Total Files Scanned</p>
+                <p class="stat-card__value">1,248</p>
+                <p class="stat-card__note">+12% this month (sample)</p>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__icon stat-card__icon--cyan" aria-hidden="true">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__label">Sensitive Data Detected</p>
+                <p class="stat-card__value">3,572</p>
+                <p class="stat-card__note">Items across all files (sample)</p>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__icon stat-card__icon--red" aria-hidden="true">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__label">High Risk Files</p>
+                <p class="stat-card__value">86</p>
+                <p class="stat-card__note">Needs review (sample)</p>
+              </div>
+            </article>
+
+            <article class="stat-card">
+              <div class="stat-card__icon stat-card__icon--green" aria-hidden="true">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div class="stat-card__body">
+                <p class="stat-card__label">Secure Files</p>
+                <p class="stat-card__value">1,162</p>
+                <p class="stat-card__note">No issues found (sample)</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ========== SCANNER + RESULTS ========== -->
+        <div class="two-column">
+
+          <!-- Document Scanner -->
+          <section id="scan" class="section card" aria-labelledby="scanner-heading">
+            <div class="section__header">
+              <h2 id="scanner-heading">Document Scanner</h2>
+            </div>
+
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone__icon" aria-hidden="true">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+              <p class="dropzone__title">Drag &amp; drop your document here</p>
+              <p class="dropzone__subtitle">or</p>
+
+              <input type="file" id="fileInput" class="visually-hidden"
+                     accept=".pdf,.docx,.txt" aria-label="Choose a document to scan" />
+              <button type="button" class="btn btn--primary" id="browseBtn">
+                <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Browse Files
+              </button>
+
+              <ul class="dropzone__meta">
+                <li><i class="fa-solid fa-file-lines" aria-hidden="true"></i> Supported: PDF, DOCX, TXT</li>
+                <li><i class="fa-solid fa-weight-hanging" aria-hidden="true"></i> Max size: 10 MB</li>
+              </ul>
+            </div>
+
+            <!-- Validation error message -->
+            <p class="form-message form-message--error" id="fileError" role="alert" hidden></p>
+
+            <!-- Selected file preview -->
+            <div class="file-info" id="fileInfo" hidden>
+              <div class="file-info__icon" aria-hidden="true"><i class="fa-solid fa-file"></i></div>
+              <div class="file-info__details">
+                <p class="file-info__name" id="fileName">filename.pdf</p>
+                <p class="file-info__size" id="fileSize">0 KB</p>
+              </div>
+              <button type="button" class="icon-btn icon-btn--danger" id="removeFileBtn" aria-label="Remove selected file">
+                <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <button type="button" class="btn btn--primary btn--block" id="scanBtn" disabled>
+              <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+              <span id="scanBtnText">Scan Document</span>
+            </button>
+
+            <p class="form-message form-message--info" id="scanStatus" aria-live="polite">
+              Demo mode: no real scanning is performed. Files are not uploaded anywhere.
+            </p>
+          </section>
+
+          <!-- Risk Analysis -->
+          <section id="results" class="section card" aria-labelledby="risk-heading">
+            <div class="section__header">
+              <h2 id="risk-heading">Risk Analysis</h2>
+              <span class="badge badge--demo">Sample Result</span>
+            </div>
+
+            <p class="notice">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              This panel shows demonstration data only. It is not generated by a real detection engine.
+            </p>
+
+            <dl class="result-summary">
+              <div>
+                <dt>File Name</dt>
+                <dd id="resultFileName">sample_employee_records.pdf</dd>
+              </div>
+              <div>
+                <dt>Detection Status</dt>
+                <dd><span class="badge badge--status" id="resultStatus">Sample Completed</span></dd>
+              </div>
+              <div>
+                <dt>Risk Level</dt>
+                <dd><span class="badge risk-medium" id="resultRisk">Medium</span></dd>
+              </div>
+            </dl>
+
+            <!-- Risk score visualization -->
+            <div class="risk-score">
+              <div class="risk-score__header">
+                <span>Risk Score</span>
+                <strong><span id="riskScoreValue">68</span> / 100</strong>
+              </div>
+              <div class="progress" role="progressbar" aria-label="Risk score"
+                   aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" id="riskProgress">
+                <div class="progress__bar risk-medium-bar" id="riskBar" style="width: 68%;"></div>
+              </div>
+              <div class="progress__scale" aria-hidden="true">
+                <span>Low</span><span>Medium</span><span>High</span>
+              </div>
+            </div>
+
+            <!-- Detected categories -->
+            <h3 class="subheading">Detected Categories</h3>
+            <ul class="category-list" id="categoryList">
+              <li class="category">
+                <span class="category__icon" aria-hidden="true"><i class="fa-solid fa-envelope"></i></span>
+                <span class="category__name">Email Addresses</span>
+                <span class="category__count">12</span>
+              </li>
+              <li class="category">
+                <span class="category__icon" aria-hidden="true"><i class="fa-solid fa-phone"></i></span>
+                <span class="category__name">Phone Numbers</span>
+                <span class="category__count">5</span>
+              </li>
+              <li class="category">
+                <span class="category__icon" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+                <span class="category__name">Personal Information</span>
+                <span class="category__count">8</span>
+              </li>
+              <li class="category">
+                <span class="category__icon" aria-hidden="true"><i class="fa-solid fa-id-card"></i></span>
+                <span class="category__name">ID Numbers</span>
+                <span class="category__count">2</span>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- ========== SCAN HISTORY ========== -->
+        <section id="history" class="section card" aria-labelledby="history-heading">
+          <div class="section__header">
+            <h2 id="history-heading">Recent Scan History</h2>
+            <span class="badge badge--demo">Sample Records</span>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">File Name</th>
+                  <th scope="col">Scan Date</th>
+                  <th scope="col">Detected Issues</th>
+                  <th scope="col">Risk Level</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="File Name"><i class="fa-solid fa-file-pdf file-icon file-icon--pdf" aria-hidden="true"></i> employee_records.pdf</td>
+                  <td data-label="Scan Date">05 Dec 2026</td>
+                  <td data-label="Detected Issues">27</td>
+                  <td data-label="Risk Level"><span class="badge risk-high">High</span></td>
+                  <td data-label="Status"><span class="status status--flagged">Flagged</span></td>
+                </tr>
+                <tr>
+                  <td data-label="File Name"><i class="fa-solid fa-file-word file-icon file-icon--doc" aria-hidden="true"></i> client_contracts.docx</td>
+                  <td data-label="Scan Date">04 Dec 2026</td>
+                  <td data-label="Detected Issues">14</td>
+                  <td data-label="Risk Level"><span class="badge risk-medium">Medium</span></td>
+                  <td data-label="Status"><span class="status status--review">Under Review</span></td>
+                </tr>
+                <tr>
+                  <td data-label="File Name"><i class="fa-solid fa-file-lines file-icon file-icon--txt" aria-hidden="true"></i> meeting_notes.txt</td>
+                  <td data-label="Scan Date">03 Dec 2026</td>
+                  <td data-label="Detected Issues">2</td>
+                  <td data-label="Risk Level"><span class="badge risk-low">Low</span></td>
+                  <td data-label="Status"><span class="status status--completed">Completed</span></td>
+                </tr>
+                <tr>
+                  <td data-label="File Name"><i class="fa-solid fa-file-pdf file-icon file-icon--pdf" aria-hidden="true"></i> payroll_report_nov.pdf</td>
+                  <td data-label="Scan Date">01 Dec 2026</td>
+                  <td data-label="Detected Issues">41</td>
+                  <td data-label="Risk Level"><span class="badge risk-high">High</span></td>
+                  <td data-label="Status"><span class="status status--flagged">Flagged</span></td>
+                </tr>
+                <tr>
+                  <td data-label="File Name"><i class="fa-solid fa-file-lines file-icon file-icon--txt" aria-hidden="true"></i> project_overview.txt</td>
+                  <td data-label="Scan Date">28 Nov 2026</td>
+                  <td data-label="Detected Issues">0</td>
+                  <td data-label="Risk Level"><span class="badge risk-low">Low</span></td>
+                  <td data-label="Status"><span class="status status--completed">Completed</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ========== REPORTS (placeholder) ========== -->
+        <section id="reports" class="section card" aria-labelledby="reports-heading">
+          <div class="section__header">
+            <h2 id="reports-heading">Reports</h2>
+            <span class="badge badge--soon">Coming Soon</span>
+          </div>
+          <p class="placeholder-text">Exportable scan reports will be available here in a future version.</p>
+        </section>
+
+        <!-- ========== SETTINGS (placeholder) ========== -->
+        <section id="settings" class="section card" aria-labelledby="settings-heading">
+          <div class="section__header">
+            <h2 id="settings-heading">Settings</h2>
+            <span class="badge badge--soon">Coming Soon</span>
+          </div>
+          <p class="placeholder-text">Account and detection preferences will be configurable here in a future version.</p>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <p>&copy; 2026 DataShield &middot; Frontend prototype for academic project &middot; All displayed data is sample data.</p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Your JavaScript (loaded at the end so the page elements exist first) -->
+  <script src="script.js"></script>
+</body>
+</html>
